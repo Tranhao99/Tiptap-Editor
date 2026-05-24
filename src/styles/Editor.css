@@ -1,0 +1,432 @@
+/* ============================================
+   Tiptap Editor Styles
+   ============================================ */
+
+/* --- Editor Page Layout --- */
+.editor-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Header --- */
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--editor-border);
+}
+
+.editor-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.editor-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0;
+  color: var(--editor-text-heading);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.editor-title-icon {
+  font-size: 24px;
+}
+
+.editor-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--editor-text-muted);
+  font-family: var(--mono);
+}
+
+.stat-value {
+  color: var(--editor-accent);
+  font-weight: 600;
+}
+
+.stat-divider {
+  opacity: 0.4;
+}
+
+/* --- Editor Container --- */
+.editor-container {
+  background: var(--editor-surface);
+  border: 1px solid var(--editor-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--editor-shadow);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* --- Toolbar --- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 16px;
+  background: var(--editor-toolbar-bg);
+  border-bottom: 1px solid var(--editor-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--editor-border);
+  margin: 0 6px;
+  opacity: 0.6;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--editor-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.toolbar-btn:hover {
+  background: var(--editor-btn-hover);
+  color: var(--editor-text-heading);
+}
+
+.toolbar-btn.is-active {
+  background: var(--editor-accent-bg);
+  color: var(--editor-accent);
+  box-shadow: inset 0 0 0 1px var(--editor-accent-border);
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.toolbar-btn:disabled:hover {
+  background: transparent;
+  color: var(--editor-text-muted);
+}
+
+.toolbar-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+/* --- Editor Content Wrapper --- */
+.editor-content-wrapper {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* --- Tiptap ProseMirror Content --- */
+.editor-content .tiptap {
+  padding: 32px 40px;
+  min-height: 500px;
+  outline: none;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--editor-text);
+}
+
+.editor-content .tiptap:focus {
+  outline: none;
+}
+
+/* --- Placeholder --- */
+.editor-content .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--editor-placeholder);
+  pointer-events: none;
+  height: 0;
+  font-style: italic;
+}
+
+/* --- Typography --- */
+.editor-content .tiptap h1,
+.editor-content .tiptap h2,
+.editor-content .tiptap h3 {
+  font-family: var(--heading);
+  color: var(--editor-text-heading);
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.editor-content .tiptap h1:first-child,
+.editor-content .tiptap h2:first-child,
+.editor-content .tiptap h3:first-child {
+  margin-top: 0;
+}
+
+.editor-content .tiptap h1 {
+  font-size: 2em;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--editor-border);
+}
+
+.editor-content .tiptap h2 {
+  font-size: 1.5em;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.editor-content .tiptap h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.editor-content .tiptap p {
+  margin: 0.75em 0;
+}
+
+.editor-content .tiptap strong {
+  font-weight: 700;
+  color: var(--editor-text-heading);
+}
+
+.editor-content .tiptap em {
+  font-style: italic;
+}
+
+.editor-content .tiptap u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.editor-content .tiptap s {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* --- Inline Code --- */
+.editor-content .tiptap code {
+  background: var(--editor-code-bg);
+  color: var(--editor-accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+/* --- Code Block --- */
+.editor-content .tiptap pre {
+  background: var(--editor-codeblock-bg);
+  border: 1px solid var(--editor-border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.editor-content .tiptap pre code {
+  background: none;
+  color: var(--editor-text);
+  padding: 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* --- Blockquote --- */
+.editor-content .tiptap blockquote {
+  border-left: 4px solid var(--editor-accent);
+  margin: 1em 0;
+  padding: 12px 20px;
+  background: var(--editor-accent-bg);
+  border-radius: 0 12px 12px 0;
+  color: var(--editor-text);
+}
+
+.editor-content .tiptap blockquote p {
+  margin: 0.25em 0;
+}
+
+/* --- Lists --- */
+.editor-content .tiptap ul,
+.editor-content .tiptap ol {
+  padding-left: 24px;
+  margin: 0.75em 0;
+}
+
+.editor-content .tiptap li {
+  margin: 0.25em 0;
+}
+
+.editor-content .tiptap li p {
+  margin: 0.15em 0;
+}
+
+/* --- Task List --- */
+.editor-content .tiptap ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 4px;
+}
+
+.editor-content .tiptap ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.editor-content .tiptap ul[data-type="taskList"] li > label {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.editor-content .tiptap ul[data-type="taskList"] li > label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--editor-border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.editor-content .tiptap ul[data-type="taskList"] li > label input[type="checkbox"]:hover {
+  border-color: var(--editor-accent);
+}
+
+.editor-content .tiptap ul[data-type="taskList"] li > label input[type="checkbox"]:checked {
+  background: var(--editor-accent);
+  border-color: var(--editor-accent);
+}
+
+.editor-content .tiptap ul[data-type="taskList"] li > label input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.editor-content .tiptap ul[data-type="taskList"] li[data-checked="true"] > div > p {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* --- Horizontal Rule --- */
+.editor-content .tiptap hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--editor-border) 20%,
+    var(--editor-border) 80%,
+    transparent
+  );
+  margin: 2em 0;
+}
+
+/* --- Image --- */
+.editor-content .tiptap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 1em 0;
+  box-shadow: var(--editor-shadow);
+}
+
+.editor-content .tiptap img.ProseMirror-selectednode {
+  outline: 3px solid var(--editor-accent);
+  outline-offset: 2px;
+}
+
+/* --- Selection --- */
+.editor-content .tiptap ::selection {
+  background: var(--editor-accent-bg);
+}
+
+/* --- Dropcursor --- */
+.editor-content .tiptap .ProseMirror-dropcursor {
+  color: var(--editor-accent);
+}
+
+/* --- Gapcursor --- */
+.editor-content .tiptap .ProseMirror-gapcursor::after {
+  border-top: 1px solid var(--editor-text);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .editor-page {
+    padding: 16px 12px 40px;
+  }
+
+  .editor-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .editor-title {
+    font-size: 22px;
+  }
+
+  .toolbar {
+    padding: 8px 10px;
+    gap: 1px;
+  }
+
+  .toolbar-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .toolbar-divider {
+    margin: 0 4px;
+    height: 20px;
+  }
+
+  .editor-content .tiptap {
+    padding: 20px 16px;
+    min-height: 400px;
+  }
+
+  .editor-container {
+    border-radius: 12px;
+  }
+}

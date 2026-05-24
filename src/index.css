@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* --- Base palette --- */
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #f8f9fb;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #7c3aed;
+  --accent-bg: rgba(124, 58, 237, 0.08);
+  --accent-border: rgba(124, 58, 237, 0.3);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.06) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.03) 0 4px 6px -2px;
+
+  /* --- Editor-specific tokens --- */
+  --editor-text: #374151;
+  --editor-text-heading: #111827;
+  --editor-text-muted: #9ca3af;
+  --editor-placeholder: #d1d5db;
+  --editor-surface: rgba(255, 255, 255, 0.85);
+  --editor-border: #e5e7eb;
+  --editor-toolbar-bg: rgba(249, 250, 251, 0.95);
+  --editor-btn-hover: rgba(124, 58, 237, 0.06);
+  --editor-accent: #7c3aed;
+  --editor-accent-bg: rgba(124, 58, 237, 0.06);
+  --editor-accent-border: rgba(124, 58, 237, 0.25);
+  --editor-code-bg: #f3f4f6;
+  --editor-codeblock-bg: #f9fafb;
+  --editor-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 8px 24px rgba(0, 0, 0, 0.04);
+
+  /* --- Typography --- */
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  font: 16px/1.6 var(--sans);
+  letter-spacing: -0.01em;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #0f1117;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #a78bfa;
+    --accent-bg: rgba(167, 139, 250, 0.1);
+    --accent-border: rgba(167, 139, 250, 0.35);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.3) 0 10px 15px -3px,
+      rgba(0, 0, 0, 0.2) 0 4px 6px -2px;
+
+    /* --- Editor dark mode --- */
+    --editor-text: #d1d5db;
+    --editor-text-heading: #f9fafb;
+    --editor-text-muted: #6b7280;
+    --editor-placeholder: #4b5563;
+    --editor-surface: rgba(24, 26, 33, 0.85);
+    --editor-border: #2d303a;
+    --editor-toolbar-bg: rgba(22, 24, 30, 0.95);
+    --editor-btn-hover: rgba(167, 139, 250, 0.1);
+    --editor-accent: #a78bfa;
+    --editor-accent-bg: rgba(167, 139, 250, 0.1);
+    --editor-accent-border: rgba(167, 139, 250, 0.3);
+    --editor-code-bg: #1e1f2a;
+    --editor-codeblock-bg: #171820;
+    --editor-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.2),
+      0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
